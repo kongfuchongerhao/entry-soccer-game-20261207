@@ -1,3 +1,13 @@
+// Neon Night Derby — entry point for best-soccer-game-20261207-1600.
+// This entry ships a 5v5 floodlit night soccer game: a desktop browser loads game/index.html
+// and its ES modules, all plain static files under game/, with no network request at runtime.
+// The game code lives in game/src, split one module per job: config.js holds the match
+// constants, hud.js draws the scoreboard and on-pitch prompts, input.js maps keyboard and
+// touch to player intents, main.js runs the fixed-step match loop, random.js is the seeded
+// match RNG, render.js paints the pitch, floodlights and players, shots.js stages the
+// screenshot scenes, and world.js owns the ball physics and match state.
+// This file is only the hand-in step: it copies game/ and screenshots/ from beside itself
+// into the output directory and assembles the dossier.json the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +53,8 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  const shotNames = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).sort();
+  console.log(`Neon Night Derby: dossier.json written to ${out} with ${shotNames.length} screenshots (${shotNames.join(', ')}).`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
